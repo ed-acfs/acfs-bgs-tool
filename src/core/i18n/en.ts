@@ -85,8 +85,8 @@ export const en: Dictionary = {
   'filter.servicesTitle': 'Only systems with the services picked in the row below (Material Trader and Technology Broker at first)',
   'filter.serviceKindsAria': 'Services to look for',
   'filter.traderKindsAria': 'Material Trader kinds to look for',
-  'filter.interstellarFactorsHint': 'Systems with Flotta Stellare, nearest to {system} first; the icon tooltip names the station, handiest first. Across the whole galaxy:',
-  'filter.interstellarFactorsInara': 'search on Inara',
+  'filter.recordCleanerHint': 'Systems with Flotta Stellare, nearest to {system} first; the icon tooltip names the station, handiest first. Across the whole galaxy:',
+  'filter.recordCleanerInara': 'search on Inara',
   'filter.architect': 'Architect',
   'filter.architectAria': 'Filter by architect',
   'filter.all': 'All',
@@ -151,7 +151,7 @@ export const en: Dictionary = {
   'legend.servicesNote': 'Station and distance from the star in the tooltip and in the system details.',
   'legend.traderUnknown': 'Material Trader of unknown type',
   'legend.broker': 'Technology Broker (Human or Guardian in the tooltip)',
-  'legend.interstellarFactors': 'Interstellar Factors, for fines and bounties (largest landing pad first, then nearest to the star)',
+  'legend.recordCleaner': 'Record Cleaner, for the worst crimes (Tier 4 and 5) and ship notoriety; only in some criminal systems (largest landing pad first, then nearest to the star)',
   'legend.architect': 'Architect',
   'legend.editArchitect': 'change the architect assignment (form in Italian)',
   'legend.grey': 'Grey',
@@ -378,7 +378,7 @@ export const en: Dictionary = {
   'help.table1':
     'One system per row: name (with the station service icons), distance, Updated (age of the data), Factions (influence chart), State (wars, elections and {faction} Retreat), Priority, controlling faction, {faction} influence (ACFS), Margin (lead over, or gap to, the controlling faction), Architect and Preferred faction.',
   'help.table2':
-    'The table opens sorted by priority, from P1; click a column header to sort differently. Watchlist systems always stay on top, whatever the sort order. The "Distance from" box sorts by distance from a system of your choice. The quick filters show only systems with wars or elections, systems that need an update or systems with a Material Trader or Technology Broker; the Architect and Faction filters narrow the list to systems without an architect, with an ACFS architect or with an architect of your choice, to the systems we control or to those where a faction of your choice is present. The Services filter opens a row below it to pick the services to look for, Material Trader and Technology Broker at first; with Material Trader on, the trader kind can be picked next to it (Raw, Manufactured, Encoded; traders of unknown kind always stay). Turning on Interstellar Factors sorts the systems that have one by distance from the system in the box, without keeping the Watchlist on top: the first is the nearest, and its icon tooltip says which station to go to (largest landing pad first, then nearest to the star). The tool only knows the systems with Flotta Stellare: to search the whole galaxy there is the link to Inara.',
+    'The table opens sorted by priority, from P1; click a column header to sort differently. Watchlist systems always stay on top, whatever the sort order. The "Distance from" box sorts by distance from a system of your choice. The quick filters show only systems with wars or elections, systems that need an update or systems with a Material Trader or Technology Broker; the Architect and Faction filters narrow the list to systems without an architect, with an ACFS architect or with an architect of your choice, to the systems we control or to those where a faction of your choice is present. The Services filter opens a row below it to pick the services to look for, Material Trader and Technology Broker at first; with Material Trader on, the trader kind can be picked next to it (Raw, Manufactured, Encoded; traders of unknown kind always stay). Turning on Record Cleaner sorts the systems that have one by distance from the system in the box, without keeping the Watchlist on top: the first is the nearest, and its icon tooltip says which station to go to (largest landing pad first, then nearest to the star). The tool only knows the systems with Flotta Stellare: to search the whole galaxy there is the link to Inara.',
   'help.table3':
     'The Priority tooltip explains why. Clicking the State icons shows the score and stakes of wars and elections. Under the ACFS influence, the sparkline shows the last 30 days and the change in points over the last week (▲ gain, ▼ loss): a click opens the chart of every faction in the system, with wars and elections highlighted, and dragging across the chart zooms in on a period. The history comes from the ACFS server and starts on 18 October 2026; ▲▼ next to ACFS sorts by change, biggest losses first. The ⓘ icon opens the system details. The Legend button explains the colours and icons of the table.',
   'help.exits':

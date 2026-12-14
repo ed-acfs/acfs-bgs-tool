@@ -2,6 +2,16 @@
 
 Tutte le modifiche rilevanti di questo progetto sono documentate in questo file.
 
+## [1.10.1] - 2026-12-14 — Record Cleaner al posto dell'Interstellar Factors
+
+### Servizi
+
+- Con l'aggiornamento **Law & Disorder** del 9 dicembre 2026 il gioco ha tolto l'Interstellar Factors ("now obsolete and removed") e ha introdotto il **Record Cleaner**: lì si pagano i crimini di Tier 4 e 5 e si pulisce la notoriety della nave, e c'è solo in alcuni sistemi criminali (sicurezza -2 o -3).
+- Spansh l'ha già recepito: dal 9 dicembre le stazioni aggiornate hanno il servizio "Record Cleaner" e nessuna ha più "Interstellar Factors Contact". Confronto del 14 dicembre 2026: il tool mostrava 684 Interstellar Factors in 282 sistemi, tutti dati di prima dell'aggiornamento; delle 221 stazioni nostre aggiornate da allora, solo 2 hanno un Record Cleaner, **Rao City** (pad L, 60 ls) e **Diamond Refinery**, entrambe in Col 285 Sector ZV-M d7-48.
+- Il filtro **Servizi**, l'icona della bilancia, il tooltip, i dettagli del sistema, Legenda e Guida (nelle tre lingue) parlano ora di Record Cleaner; il link "cerca su Inara" cerca i Record Cleaner. Un vecchio link condiviso con l'Interstellar Factors apre la ricerca del Record Cleaner.
+- Lo script dei dati legge il servizio "Record Cleaner" di Spansh e ignora il vecchio "Interstellar Factors Contact"; nel `bgs.json` il campo `interstellar_factors` diventa `record_cleaner`. Resta la soglia di un anno sui dati di Spansh.
+- Lo stesso cambio vale per il server (`acfs-server`, `/v1/site`) e per la mappa 3D del sito.
+
 ## [1.10.0] - 2026-11-22 — Colony Plotter: primo porto consigliato
 
 ### Colony Plotter

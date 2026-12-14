@@ -149,11 +149,11 @@ export class PriorityWatchlistDialogComponent implements OnDestroy {
 
   /**
    * "Material Trader: Encoded", or "unknown type" in the current language when Spansh lists the
-   * service without its kind; just "Interstellar Factors", which has no kind.
+   * service without its kind; just "Record Cleaner", which has no kind.
    */
   protected serviceLabel(service: StationService): string {
-    if (service.kind === 'interstellar-factors') {
-      return 'Interstellar Factors';
+    if (service.kind === 'record-cleaner') {
+      return 'Record Cleaner';
     }
     const name = service.kind === 'material-trader' ? 'Material Trader' : 'Technology Broker';
     return `${name}: ${service.type ?? this.t('service.unknownType')}`;
