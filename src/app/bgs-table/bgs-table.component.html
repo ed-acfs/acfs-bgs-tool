@@ -273,10 +273,10 @@
             </div>
           </div>
         }
-        @if (interstellarFactorsOnly()) {
+        @if (recordCleanerOnly()) {
           <p class="bgs-services-note" role="status">
-            {{ t('filter.interstellarFactorsHint', { system: anchorName() ?? '' }) }}
-            <a [href]="interstellarFactorsInaraUrl()" target="_blank" rel="noopener">{{ t('filter.interstellarFactorsInara') }}</a>
+            {{ t('filter.recordCleanerHint', { system: anchorName() ?? '' }) }}
+            <a [href]="recordCleanerInaraUrl()" target="_blank" rel="noopener">{{ t('filter.recordCleanerInara') }}</a>
           </p>
         }
       </div>
@@ -384,7 +384,7 @@
           <li><span class="bgs-legend-key"><fa-icon class="bgs-service-icon" [icon]="faMicrochip" aria-hidden="true"></fa-icon></span><span>Material Trader Encoded</span></li>
           <li><span class="bgs-legend-key"><fa-icon class="bgs-service-icon" [icon]="faFlask" aria-hidden="true"></fa-icon></span><span>{{ t('legend.traderUnknown') }}</span></li>
           <li><span class="bgs-legend-key"><fa-icon class="bgs-service-icon" [icon]="faWrench" aria-hidden="true"></fa-icon></span><span>{{ t('legend.broker') }}</span></li>
-          <li><span class="bgs-legend-key"><fa-icon class="bgs-service-icon" [icon]="faScaleBalanced" aria-hidden="true"></fa-icon></span><span>{{ t('legend.interstellarFactors') }}</span></li>
+          <li><span class="bgs-legend-key"><fa-icon class="bgs-service-icon" [icon]="faScaleBalanced" aria-hidden="true"></fa-icon></span><span>{{ t('legend.recordCleaner') }}</span></li>
         </ul>
       </div>
 

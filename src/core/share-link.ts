@@ -20,8 +20,10 @@ export type ShareSortColumn =
 const SORT_COLUMNS: readonly ShareSortColumn[] = [
   'systemName', 'influence', 'trend', 'margin', 'controllingFaction', 'architect', 'preferredFaction', 'factionCount', 'freshness', 'priority',
 ];
-const SERVICE_KINDS = ['material-trader', 'technology-broker', 'interstellar-factors'] as const;
+const SERVICE_KINDS = ['material-trader', 'technology-broker', 'record-cleaner'] as const;
 export type ShareServiceKind = (typeof SERVICE_KINDS)[number];
+// I link di prima del 9 dicembre 2026, quando il Record Cleaner ha preso il posto dell'Interstellar Factors.
+const LEGACY_SERVICE_KINDS: Record<string, ShareServiceKind> = { 'interstellar-factors': 'record-cleaner' };
 const TRADER_KINDS = ['Raw', 'Manufactured', 'Encoded'] as const;
 // Come la tabella: 20 è il predefinito e non va nel link; un vecchio link con rows=10 apre con 20.
 const PAGE_SIZES = [20, 50, 100];
@@ -130,7 +132,7 @@ export function readShareParams(params: URLSearchParams): ShareView | null {
   view.needsRecon = params.get('recon') === '1';
   const services = params.get('services');
   if (services) {
-    const kinds = services === '1' ? DEFAULT_SERVICE_KINDS : services.split(',').filter((k): k is ShareServiceKind => (SERVICE_KINDS as readonly string[]).includes(k));
+    const kinds = services === '1' ? DEFAULT_SERVICE_KINDS : services.split(',').map(k => LEGACY_SERVICE_KINDS[k] ?? k).filter((k): k is ShareServiceKind => (SERVICE_KINDS as readonly string[]).includes(k));
     const traders = (params.get('traders') ?? TRADER_KINDS.join(',')).split(',').filter(k => (TRADER_KINDS as readonly string[]).includes(k));
     if (kinds.length > 0) {
       view.services = { kinds: [...kinds], traders: traders.length > 0 ? traders : [...TRADER_KINDS] };

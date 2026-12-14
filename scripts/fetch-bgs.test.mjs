@@ -195,39 +195,41 @@ test('reads trader and broker kinds from the station search, forty systems at a 
   assert.deepEqual(systems[0].assets, [{ name: 'Hub', material_trader: 'Encoded' }, { name: 'Other', technology_broker: 'unknown' }]);
 });
 
-test('marks Interstellar Factors with the largest landing pad', () => {
+test('marks Record Cleaner with the largest landing pad, and no longer the removed Interstellar Factors', () => {
   const slim = slimSystem({
     name: 'Lyncis Sector LD-S b4-0',
     stations: [
-      { name: 'The Rivahrock', type: 'Asteroid base', distance_to_arrival: 913.2, has_large_pad: true, large_pads: 6, medium_pads: 8, small_pads: 4, services: ['Interstellar Factors Contact'] },
-      { name: "Constancia's Watch", type: 'Settlement', distance_to_arrival: 3207, has_large_pad: false, large_pads: 0, medium_pads: 1, services: ['Interstellar Factors Contact'] },
+      { name: 'The Rivahrock', type: 'Asteroid base', distance_to_arrival: 913.2, has_large_pad: true, large_pads: 6, medium_pads: 8, small_pads: 4, services: ['Record Cleaner'] },
+      { name: "Constancia's Watch", type: 'Settlement', distance_to_arrival: 3207, has_large_pad: false, large_pads: 0, medium_pads: 1, services: ['Record Cleaner'] },
+      { name: 'Philip Platform', type: 'Planetary Outpost', distance_to_arrival: 896, large_pads: 2, services: ['Interstellar Factors Contact'] },
     ],
   });
 
   assert.deepEqual(
-    slim.assets.map(({ name, pad, interstellar_factors }) => ({ name, pad, interstellar_factors })),
+    slim.assets.map(({ name, pad, record_cleaner }) => ({ name, pad, record_cleaner })),
     [
-      { name: 'The Rivahrock', pad: 'L', interstellar_factors: true },
-      { name: "Constancia's Watch", pad: 'M', interstellar_factors: true },
+      { name: 'The Rivahrock', pad: 'L', record_cleaner: true },
+      { name: "Constancia's Watch", pad: 'M', record_cleaner: true },
+      { name: 'Philip Platform', pad: undefined, record_cleaner: undefined },
     ],
   );
   assert.deepEqual(serviceSystems([slim]), ['Lyncis Sector LD-S b4-0']);
 });
 
-test('drops the Interstellar Factors of stations Spansh has not updated in a year', async t => {
+test('drops the Record Cleaner of stations Spansh has not updated in a year', async t => {
   t.mock.method(globalThis, 'fetch', async () =>
     new Response(JSON.stringify({
       count: 4,
       results: [
-        { system_name: 'Lyncis Sector LD-S b4-0', name: "Constancia's Watch", updated_at: '2026-01-19T10:00:00Z', services: [{ name: 'Interstellar Factors Contact' }] },
-        { system_name: 'Lyncis Sector LD-S b4-0', name: 'Guin Works', updated_at: '2026-10-09T10:00:00Z', services: [{ name: 'Dock' }, { name: 'Interstellar Factors Contact' }] },
-        { system_name: 'Lyncis Sector LD-S b4-0', name: 'System Colonisation Ship', updated_at: '2025-03-12T10:00:00Z', services: [{ name: 'Interstellar Factors Contact' }] },
-        { system_name: 'Lyncis Sector LD-S b4-0', name: 'Old Hub', updated_at: '2025-03-12T10:00:00Z', material_trader: 'Raw', services: [{ name: 'Material Trader' }, { name: 'Interstellar Factors Contact' }] },
+        { system_name: 'Lyncis Sector LD-S b4-0', name: "Constancia's Watch", updated_at: '2026-01-19T10:00:00Z', services: [{ name: 'Record Cleaner' }] },
+        { system_name: 'Lyncis Sector LD-S b4-0', name: 'Guin Works', updated_at: '2026-10-09T10:00:00Z', services: [{ name: 'Dock' }, { name: 'Record Cleaner' }] },
+        { system_name: 'Lyncis Sector LD-S b4-0', name: 'System Colonisation Ship', updated_at: '2025-03-12T10:00:00Z', services: [{ name: 'Record Cleaner' }] },
+        { system_name: 'Lyncis Sector LD-S b4-0', name: 'Old Hub', updated_at: '2025-03-12T10:00:00Z', material_trader: 'Raw', services: [{ name: 'Material Trader' }, { name: 'Record Cleaner' }] },
       ],
     })),
   );
   const types = await fetchServiceTypes(['Lyncis Sector LD-S b4-0']);
-  const service = { distance_to_arrival: 100, pad: 'L', interstellar_factors: true };
+  const service = { distance_to_arrival: 100, pad: 'L', record_cleaner: true };
   const systems = [{
     name: 'Lyncis Sector LD-S b4-0',
     assets: [

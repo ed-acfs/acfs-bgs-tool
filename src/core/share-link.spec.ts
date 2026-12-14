@@ -15,7 +15,7 @@ describe('link condivisibili', () => {
       distanceFrom: 'Wong Sher',
       warElection: true,
       needsRecon: true,
-      services: { kinds: ['interstellar-factors'], traders: ['Raw'] },
+      services: { kinds: ['record-cleaner'], traders: ['Raw'] },
       architect: { mode: 'name', name: 'WitifulSky' },
       faction: { mode: 'name', name: 'Civitas Dei' },
       pageSize: 50,
@@ -30,6 +30,13 @@ describe('link condivisibili', () => {
     const view: ShareView = { ...DEFAULT_SHARE_VIEW, services: { kinds: ['material-trader', 'technology-broker'], traders: ['Raw', 'Manufactured', 'Encoded'] } };
     expect(shareParams(view).toString()).toBe('services=1');
     expect(readShareParams(shareParams(view))).toEqual(view);
+  });
+
+  it("un vecchio link con l'Interstellar Factors cerca il Record Cleaner", () => {
+    expect(readShareParams(new URLSearchParams('services=interstellar-factors'))?.services).toEqual({
+      kinds: ['record-cleaner'],
+      traders: ['Raw', 'Manufactured', 'Encoded'],
+    });
   });
 
   it('ordinamento per distanza e modi senza nome', () => {

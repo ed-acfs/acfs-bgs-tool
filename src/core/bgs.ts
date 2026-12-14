@@ -137,7 +137,7 @@ export interface StationRecord {
   name: string;
   type: string | null;
   controlling_minor_faction: string | null;
-  /** Only on stations with a Material Trader, Technology Broker or Interstellar Factors. */
+  /** Only on stations with a Material Trader, Technology Broker or Record Cleaner. */
   distance_to_arrival?: number | null;
   /** Largest landing pad (L, M, S), null if unknown; only on stations with a service. Absent in older files. */
   pad?: LandingPad | null;
@@ -145,8 +145,8 @@ export interface StationRecord {
   material_trader?: string | null;
   /** The broker's kind (Human, Guardian), `"unknown"` if Spansh doesn't say; absent if there's none. */
   technology_broker?: string | null;
-  /** True if the station has an Interstellar Factors contact (Spansh's data from the last year); absent if not. */
-  interstellar_factors?: boolean | null;
+  /** True if the station has a Record Cleaner contact (Spansh's data from the last year); absent if not. */
+  record_cleaner?: boolean | null;
 }
 
 /** A landing pad size, as the game names them. */
@@ -173,12 +173,12 @@ export interface FactionInfluence {
 }
 
 /** The station services the table points out: where to trade materials, unlock tech or clear fines and bounties. */
-export type StationServiceKind = 'material-trader' | 'technology-broker' | 'interstellar-factors';
+export type StationServiceKind = 'material-trader' | 'technology-broker' | 'record-cleaner';
 
-/** A Material Trader, Technology Broker or Interstellar Factors contact at a station. */
+/** A Material Trader, Technology Broker or Record Cleaner contact at a station. */
 export interface StationService {
   kind: StationServiceKind;
-  /** Raw/Manufactured/Encoded for a trader, Human/Guardian for a broker; null when Spansh doesn't know yet, and always for Interstellar Factors. */
+  /** Raw/Manufactured/Encoded for a trader, Human/Guardian for a broker; null when Spansh doesn't know yet, and always for Record Cleaner. */
   type: string | null;
 }
 
@@ -187,7 +187,7 @@ export interface StationDetail {
   name: string;
   type: string | null;
   controllingFaction: string | null;
-  /** Its Material Trader, Technology Broker and Interstellar Factors, if any. */
+  /** Its Material Trader, Technology Broker and Record Cleaner, if any. */
   services?: StationService[];
   /** Light seconds from the arrival star; kept only for stations with a service. */
   distanceToArrival?: number | null;
@@ -214,8 +214,8 @@ function stationServices(asset: StationRecord): StationService[] {
   };
   add('material-trader', asset.material_trader);
   add('technology-broker', asset.technology_broker);
-  if (asset.interstellar_factors) {
-    services.push({ kind: 'interstellar-factors', type: null });
+  if (asset.record_cleaner) {
+    services.push({ kind: 'record-cleaner', type: null });
   }
   return services;
 }
@@ -224,7 +224,7 @@ const PAD_RANK: Record<LandingPad, number> = { L: 0, M: 1, S: 2 };
 
 /**
  * Every service in a system, or only those of the given kinds: traders first, then brokers,
- * then Interstellar Factors. Within a kind the handiest station comes first: largest pad, then
+ * then Record Cleaner. Within a kind the handiest station comes first: largest pad, then
  * nearest to the arrival star (unknowns last), as a pilot looking for one would pick.
  */
 export function systemServices(stations: readonly StationDetail[], kinds?: readonly StationServiceKind[]): SystemService[] {
@@ -239,7 +239,7 @@ export function systemServices(stations: readonly StationDetail[], kinds?: reado
   const handiest = (a: SystemService, b: SystemService) =>
     (a.pad === null ? 3 : PAD_RANK[a.pad]) - (b.pad === null ? 3 : PAD_RANK[b.pad]) ||
     (a.distanceToArrival ?? Infinity) - (b.distanceToArrival ?? Infinity);
-  const order: StationServiceKind[] = ['material-trader', 'technology-broker', 'interstellar-factors'];
+  const order: StationServiceKind[] = ['material-trader', 'technology-broker', 'record-cleaner'];
   return order
     .filter(kind => !kinds || kinds.includes(kind))
     .flatMap(kind => services.filter(service => service.kind === kind).sort(handiest));

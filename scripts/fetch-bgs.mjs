@@ -46,14 +46,18 @@ const STATIONS_CHUNK = 40;
 const SERVICE_FIELDS = {
   'Material Trader': 'material_trader',
   'Technology Broker': 'technology_broker',
-  'Interstellar Factors Contact': 'interstellar_factors',
+  'Record Cleaner': 'record_cleaner',
 };
-/** The service with no kind: its field is just `true`. */
-const INTERSTELLAR_FACTORS_FIELD = 'interstellar_factors';
 /**
- * An Interstellar Factors contact at a station Spansh hasn't heard of for this long is dropped:
- * compared with Inara (13 Oct 2026) the only extra ones were stations last seen over a year ago.
- * Six months would have dropped over half of ours, mostly settlements few pilots dock at.
+ * The service with no kind: its field is just `true`. It took the place of Interstellar Factors
+ * with the Law & Disorder update (9 Dec 2026): Spansh's old 'Interstellar Factors Contact' is
+ * left out on purpose, as the game removed it everywhere.
+ */
+const RECORD_CLEANER_FIELD = 'record_cleaner';
+/**
+ * A Record Cleaner contact at a station Spansh hasn't heard of for this long is dropped, the
+ * rule set for Interstellar Factors: compared with Inara (13 Oct 2026) the only extra ones were
+ * stations last seen over a year ago.
  */
 const STALE_SERVICE_MS = 365 * 24 * 60 * 60 * 1000;
 /** Placeholder for a service Spansh lists without saying its kind (Raw/Encoded…, Human/Guardian). */
@@ -111,8 +115,8 @@ export function slimSystem(system) {
 
 /**
  * One station for the `assets` list. A station with a Material Trader, Technology Broker or
- * Interstellar Factors also keeps its distance from the arrival star, its largest landing pad and
- * the service: `true` for Interstellar Factors, {@link UNKNOWN_SERVICE_TYPE} for the others until
+ * Record Cleaner also keeps its distance from the arrival star, its largest landing pad and
+ * the service: `true` for Record Cleaner, {@link UNKNOWN_SERVICE_TYPE} for the others until
  * {@link applyServiceTypes} fills in the kind from the station search.
  */
 function slimStation(station) {
@@ -126,7 +130,7 @@ function slimStation(station) {
     asset.distance_to_arrival = typeof station.distance_to_arrival === 'number' ? Math.round(station.distance_to_arrival) : null;
     asset.pad = largestPad(station);
     for (const [, field] of services) {
-      asset[field] = field === INTERSTELLAR_FACTORS_FIELD ? true : UNKNOWN_SERVICE_TYPE;
+      asset[field] = field === RECORD_CLEANER_FIELD ? true : UNKNOWN_SERVICE_TYPE;
     }
   }
   return asset;
@@ -156,7 +160,7 @@ const stationKey = (systemName, stationName) => `${String(systemName).toLowerCas
  * last updated each station with a service, from Spansh's station search (the system search
  * has neither), keyed by system and station name. Like the EliteBGS scores, this only adds
  * detail: on an error it returns null, the services stay {@link UNKNOWN_SERVICE_TYPE} and no
- * Interstellar Factors contact is dropped as stale.
+ * Record Cleaner contact is dropped as stale.
  */
 export async function fetchServiceTypes(systemNames) {
   const types = new Map();
@@ -173,9 +177,9 @@ export async function fetchServiceTypes(systemNames) {
           body: JSON.stringify({ filters: { system_name: { value: chunk } }, size: 100, page }),
         });
         for (const station of data.results ?? []) {
-          // Unlike the system search's, these services are objects: `{ name: 'Interstellar Factors Contact' }`.
-          const hasFactors = (station.services ?? []).some(service => (service?.name ?? service) === 'Interstellar Factors Contact');
-          if (station.material_trader || station.technology_broker || hasFactors) {
+          // Unlike the system search's, these services are objects: `{ name: 'Record Cleaner' }`.
+          const hasRecordCleaner = (station.services ?? []).some(service => (service?.name ?? service) === 'Record Cleaner');
+          if (station.material_trader || station.technology_broker || hasRecordCleaner) {
             types.set(stationKey(station.system_name, station.name), {
               material_trader: station.material_trader || null,
               technology_broker: station.technology_broker || null,
@@ -197,7 +201,7 @@ export async function fetchServiceTypes(systemNames) {
 
 /**
  * Replaces {@link UNKNOWN_SERVICE_TYPE} with the kind the station search found, where it found
- * one, and drops the Interstellar Factors of stations not updated in {@link STALE_SERVICE_MS}.
+ * one, and drops the Record Cleaner of stations not updated in {@link STALE_SERVICE_MS}.
  */
 export function applyServiceTypes(systems, types, now = Date.now()) {
   if (!types) {
@@ -213,8 +217,8 @@ export function applyServiceTypes(systems, types, now = Date.now()) {
         }
       }
       const updatedAt = Date.parse(found?.updated_at ?? '');
-      if (asset[INTERSTELLAR_FACTORS_FIELD] && now - updatedAt > STALE_SERVICE_MS) {
-        delete asset[INTERSTELLAR_FACTORS_FIELD];
+      if (asset[RECORD_CLEANER_FIELD] && now - updatedAt > STALE_SERVICE_MS) {
+        delete asset[RECORD_CLEANER_FIELD];
         if (!fields.some(field => asset[field])) {
           delete asset.distance_to_arrival;
           delete asset.pad;

@@ -406,7 +406,7 @@ describe('BgsTableComponent', () => {
     expect(names()).toEqual(['Encoded One', 'Unknown One']);
   });
 
-  it('finds the nearest Interstellar Factors, ignoring the Watchlist order, with the handiest station first', async () => {
+  it('finds the nearest Record Cleaner, ignoring the Watchlist order, with the handiest station first', async () => {
     const withFactors = (stations: [string, number, 'L' | 'M'][]) =>
       stations.map(([name, distanceToArrival, pad]) => ({
         name,
@@ -414,7 +414,7 @@ describe('BgsTableComponent', () => {
         controllingFaction: null,
         distanceToArrival,
         pad,
-        services: [{ kind: 'interstellar-factors' as const, type: null }],
+        services: [{ kind: 'record-cleaner' as const, type: null }],
       }));
     const home: BgsRow = { ...row(HOME_SYSTEM) };
     const plain: BgsRow = { ...row('Plain'), x: 1 };
@@ -434,22 +434,22 @@ describe('BgsTableComponent', () => {
       [...host.querySelectorAll<HTMLButtonElement>('[aria-label="Servizi da cercare"] button')].find(b => b.textContent!.trim() === label)!;
     // Traders and brokers at first: no system here has one.
     expect(visibleRows()).toEqual([]);
-    kindButton('Interstellar Factors').click();
+    kindButton('Record Cleaner').click();
     kindButton('Material Trader').click();
     kindButton('Technology Broker').click();
     // The last service can't be turned off, or the filter would match nothing.
-    kindButton('Interstellar Factors').click();
+    kindButton('Record Cleaner').click();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(kindButton('Interstellar Factors').getAttribute('aria-pressed')).toBe('true');
+    expect(kindButton('Record Cleaner').getAttribute('aria-pressed')).toBe('true');
 
     expect(visibleRows().map(r => r.systemName)).toEqual(['Near', 'Far']);
     const icons = [...host.querySelectorAll<HTMLButtonElement>('.bgs-service-icon')];
-    expect(icons[0].title).toBe('Interstellar Factors\nBig Port, 900 ls, pad L\nSmall Site, 100 ls, pad M');
+    expect(icons[0].title).toBe('Record Cleaner\nBig Port, 900 ls, pad L\nSmall Site, 100 ls, pad M');
     const inara = host.querySelector<HTMLAnchorElement>('.bgs-services-note a')!;
     // From the "Distanza da" system: here the first one the service hands over, at the origin like the others.
     expect(inara.href).toContain('ps1=System+0');
-    expect(inara.href).toContain('pa1%5B%5D=18');
+    expect(inara.href).toContain('pa1%5B%5D=45');
   });
 
   it('flags a gap of 5 points or less from the controlling faction or a neighbour, and an expected Retreat', async () => {

@@ -396,8 +396,8 @@ export class BgsTableComponent implements OnDestroy {
   /** The Material Trader kinds the filter looks for, picked next to the services: all of them until changed. */
   protected readonly traderKinds = signal<ReadonlySet<string>>(new Set(TRADER_KINDS));
   protected readonly traderKindOptions = TRADER_KINDS.map(kind => ({ kind, icon: TRADER_ICONS[kind] }));
-  /** Looking for Interstellar Factors (where to clear fines and bounties): nearest first, with a link to Inara. */
-  protected readonly interstellarFactorsOnly = computed(() => this.servicesOnly() && this.serviceKinds().has('interstellar-factors'));
+  /** Looking for a Record Cleaner (where to clear the worst crimes and ship notoriety): nearest first, with a link to Inara. */
+  protected readonly recordCleanerOnly = computed(() => this.servicesOnly() && this.serviceKinds().has('record-cleaner'));
   protected readonly architectFilterMode = signal<ArchitectFilterMode>('all');
   /** Lower-cased names of the architects the registry records as squadron members, for the "ACFS" filter. */
   private readonly squadronArchitects = signal<ReadonlySet<string>>(new Set());
@@ -508,14 +508,14 @@ export class BgsTableComponent implements OnDestroy {
   /**
    * {@link filteredDataset} in the current order, with the Priority Watchlist systems always on
    * top (sorted among themselves the same way) — except when looking for the nearest
-   * Interstellar Factors, where only the distance matters.
+   * Record Cleaner, where only the distance matters.
    */
   private readonly sortedRows = computed<BgsRow[] | null>(() => {
     const sorted = this.sortRows();
     if (!sorted) {
       return null;
     }
-    return this.interstellarFactorsOnly() && this.mode() === 'distance' ? sorted : watchlistFirst(sorted);
+    return this.recordCleanerOnly() && this.mode() === 'distance' ? sorted : watchlistFirst(sorted);
   });
 
   private sortRows(): BgsRow[] | null {
@@ -894,7 +894,7 @@ export class BgsTableComponent implements OnDestroy {
 
   /**
    * Adds or removes a service from the "Servizi" filter; the last one stays, or the filter
-   * would match nothing. Turning on Interstellar Factors also sorts by distance from the
+   * would match nothing. Turning on Record Cleaner also sorts by distance from the
    * "Distanza da" system: the nearest one is what a pilot looking for one wants.
    */
   protected toggleServiceKind(kind: StationServiceKind): void {
@@ -909,7 +909,7 @@ export class BgsTableComponent implements OnDestroy {
     }
     this.serviceKinds.set(kinds);
     this.pageIndex.set(0);
-    if (kind === 'interstellar-factors' && kinds.has(kind)) {
+    if (kind === 'record-cleaner' && kinds.has(kind)) {
       this.sortByDistance();
     }
   }
@@ -929,16 +929,16 @@ export class BgsTableComponent implements OnDestroy {
     this.pageIndex.set(0);
   }
 
-  /** Inara's nearest-station search for Interstellar Factors around the "Distanza da" system, for when ours are all far away. */
-  protected readonly interstellarFactorsInaraUrl = computed(() => {
+  /** Inara's nearest-station search for Record Cleaner around the "Distanza da" system, for when ours are all far away. */
+  protected readonly recordCleanerInaraUrl = computed(() => {
     const system = this.anchorName() ?? HOME_SYSTEM;
-    return `https://inara.cz/elite/nearest-stations/?formbrief=1&ps1=${encodeURIComponent(system).replace(/%20/g, '+')}&pa1%5B%5D=18`;
+    return `https://inara.cz/elite/nearest-stations/?formbrief=1&ps1=${encodeURIComponent(system).replace(/%20/g, '+')}&pa1%5B%5D=45`;
   });
 
   /**
    * One icon per service and kind in the system — each Material Trader kind its own (gem for
    * Raw, gear for Manufactured, chip for Encoded, flask when Spansh doesn't know), a wrench for
-   * Technology Brokers, scales for Interstellar Factors — with every station offering it in the
+   * Technology Brokers, scales for Record Cleaner — with every station offering it in the
    * tooltip, handiest first.
    */
   protected serviceIcons(row: BgsRow): ServiceIcon[] {
@@ -949,7 +949,7 @@ export class BgsTableComponent implements OnDestroy {
     }
     return [...groups].map(([key, services]) => {
       const { kind, type } = services[0];
-      const label = kind === 'interstellar-factors' ? SERVICE_LABELS[kind] : `${SERVICE_LABELS[kind]}: ${type ?? this.t('service.unknownType')}`;
+      const label = kind === 'record-cleaner' ? SERVICE_LABELS[kind] : `${SERVICE_LABELS[kind]}: ${type ?? this.t('service.unknownType')}`;
       return {
         key,
         kind,
@@ -1628,23 +1628,23 @@ interface ServiceIcon {
 const SERVICE_LABELS: Record<StationServiceKind, string> = {
   'material-trader': 'Material Trader',
   'technology-broker': 'Technology Broker',
-  'interstellar-factors': 'Interstellar Factors',
+  'record-cleaner': 'Record Cleaner',
 };
 
-/** The services the "Servizi" filter starts with: Interstellar Factors are in 4 systems out of 5, so they'd make it pointless. */
+/** The services the "Servizi" filter starts with: a Record Cleaner sorts by distance instead, so it's turned on by hand. */
 const DEFAULT_SERVICE_KINDS: readonly StationServiceKind[] = ['material-trader', 'technology-broker'];
 
 /** The choices in the row under "Servizi", with their names as the game shows them. */
 const SERVICE_KIND_OPTIONS: readonly { kind: StationServiceKind; label: string }[] = [
   { kind: 'material-trader', label: 'Material Trader' },
   { kind: 'technology-broker', label: 'Technology Broker' },
-  { kind: 'interstellar-factors', label: 'Interstellar Factors' },
+  { kind: 'record-cleaner', label: 'Record Cleaner' },
 ];
 
 /** Icons of the services with one icon whatever their kind; Material Traders use {@link TRADER_ICONS}. */
 const SERVICE_ICONS: Partial<Record<StationServiceKind, IconDefinition>> = {
   'technology-broker': faWrench,
-  'interstellar-factors': faScaleBalanced,
+  'record-cleaner': faScaleBalanced,
 };
 
 /** Material Trader icons by kind; a trader of unknown kind gets the flask. */
