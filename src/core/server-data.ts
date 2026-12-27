@@ -74,15 +74,26 @@ function serverConflicts(system: ServerSystem): EbgsConflicts | null {
   };
 }
 
+/** States whose journal name isn't just the game's name with the spaces removed. */
+const STATE_NAMES: Readonly<Record<string, string>> = { Terrorism: 'Terrorist Attack' };
+
+/**
+ * A state's name as the game shows it. The server passes on the journal's names ("CivilWar",
+ * "Terrorism"); Spansh already spells them out ("Civil War", "Terrorist Attack").
+ */
+function stateName(state: string): string {
+  return STATE_NAMES[state] ?? state.replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+
 function presence(faction: ServerFaction): MinorFactionPresence {
   return {
     name: faction.name,
     influence: faction.influence ?? 0,
     allegiance: faction.allegiance ?? undefined,
     government: faction.government ?? undefined,
-    active_states: faction.active_states ?? [],
-    pending_states: faction.pending_states ?? [],
-    recovering_states: faction.recovering_states ?? [],
+    active_states: (faction.active_states ?? []).map(stateName),
+    pending_states: (faction.pending_states ?? []).map(stateName),
+    recovering_states: (faction.recovering_states ?? []).map(stateName),
   };
 }
 

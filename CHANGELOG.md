@@ -2,6 +2,10 @@
 
 Tutte le modifiche rilevanti di questo progetto sono documentate in questo file.
 
+## [1.10.2] - 2026-12-27 — Nomi degli stati dal server come in gioco
+
+- Nei dettagli del sistema gli stati letti dal server dello Squadrone erano scritti attaccati, come nel journal ("CivilWar", "PublicHoliday", "PirateAttack"), e "Terrorist Attack" compariva come "Terrorism". Ora si leggono come in gioco e come li scrive Spansh. Priorità, icone e punteggi non cambiano: il tool riconosceva già entrambe le scritture.
+
 ## [1.10.1] - 2026-12-14 — Record Cleaner al posto dell'Interstellar Factors
 
 ### Servizi

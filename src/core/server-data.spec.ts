@@ -53,6 +53,24 @@ describe('withServerData', () => {
     });
   });
 
+  it("spells the server's state names as the game does, like Spansh", () => {
+    const [ours, other] = serverSystem('2026-12-27T09:00:00Z').factions;
+    const server = serverDataFrom({
+      systems: [
+        serverSystem('2026-12-27T09:00:00Z', {
+          factions: [{ ...ours, active_states: ['CivilWar', 'Boom'], pending_states: ['PublicHoliday'], recovering_states: ['InfrastructureFailure'] }, { ...other, active_states: ['Terrorism'] }],
+        }),
+      ],
+    });
+
+    const [first, second] = withServerData(record(null), server).minor_faction_presences ?? [];
+
+    expect(first.active_states).toEqual(['Civil War', 'Boom']);
+    expect(first.pending_states).toEqual(['Public Holiday']);
+    expect(first.recovering_states).toEqual(['Infrastructure Failure']);
+    expect(second.active_states).toEqual(['Terrorist Attack']);
+  });
+
   it('leaves the states to Spansh when Spansh saw the system later, or the server has no factions', () => {
     expect(withServerData(record('2026-10-18 10:00:00+00'), serverDataFrom({ systems: [serverSystem('2026-10-18T09:00:00Z')] })).data_source).toBeUndefined();
     expect(withServerData(record(null), serverDataFrom({ systems: [serverSystem('2026-10-18T09:00:00Z', { factions: [] })] })).data_source).toBeUndefined();
